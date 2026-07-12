@@ -14,6 +14,8 @@ def run(meeting_id: str, project: str, brain: Brain, *,
 
 
 def apply(proposal: Proposal) -> None:
+    if proposal.coverage_flag:
+        return
     memory.append_memory_notes(proposal.project, proposal.memory_notes)
     memory.append_tasks(proposal.project, proposal.tasks)
     memory.mark_processed(proposal.meeting_id, f"{len(proposal.tasks)} tasks, mem updated")

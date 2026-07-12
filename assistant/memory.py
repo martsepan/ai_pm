@@ -40,7 +40,7 @@ def _processed_path() -> Path:
 
 def is_processed(meeting_id: str) -> bool:
     path = _processed_path()
-    return path.exists() and f"fireflies/{meeting_id}" in path.read_text(encoding="utf-8")
+    return path.exists() and f"fireflies/{meeting_id} |" in path.read_text(encoding="utf-8")
 
 
 def mark_processed(meeting_id: str, summary: str) -> None:

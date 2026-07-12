@@ -9,7 +9,6 @@ def _proposal():
 
 def _patch_run(monkeypatch, proposal):
     monkeypatch.setattr(cli.pipeline, "run", lambda *a, **k: proposal)
-    monkeypatch.setattr(cli.pipeline, "fireflies", cli.pipeline.fireflies, raising=False)
 
 def test_format_proposal_lists_tasks():
     out = cli.format_proposal(_proposal())
@@ -27,6 +26,11 @@ def test_main_skips_write_on_no(ctx, monkeypatch):
     monkeypatch.setattr(builtins, "input", lambda *_: "n")
     cli.main(["m1", "--project", "leaf"], brain_factory=lambda: FakeBrain(_proposal()))
     assert memory.is_processed("m1") is False
+
+def test_main_applies_on_yes_flag_without_prompt(ctx, monkeypatch):
+    _patch_run(monkeypatch, _proposal())
+    cli.main(["m1", "--project", "leaf", "--yes"], brain_factory=lambda: FakeBrain(_proposal()))
+    assert memory.is_processed("m1") is True
 
 def test_main_skips_already_processed(ctx, monkeypatch, capsys):
     memory.mark_processed("m1", "prior")

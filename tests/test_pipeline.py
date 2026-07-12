@@ -19,3 +19,9 @@ def test_apply_writes_all_and_marks_processed(ctx):
     assert memory.is_processed("m1") is True
     assert "Уточнити X" in (config.project_dir("leaf") / "backlog.md").read_text(encoding="utf-8")
     assert "Відклали X" in (config.project_dir("leaf") / "knowledge" / "decisions.md").read_text(encoding="utf-8")
+
+def test_apply_does_nothing_when_coverage_flagged(ctx):
+    p = Proposal(project="leaf", meeting_id="m1", coverage_flag="no transcript")
+    pipeline.apply(p)
+    assert memory.is_processed("m1") is False
+    assert not (config.project_dir("leaf") / "backlog.md").exists()

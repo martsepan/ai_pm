@@ -19,6 +19,17 @@ SYSTEM_PROMPT = """Ти — асистент проєктного менедже
 - Жодного тексту поза JSON."""
 
 
+def _extract_json(text: str) -> str:
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.strip("`")
+        if t.lower().startswith("json"):
+            t = t[4:]
+        t = t.strip()
+    start, end = t.find("{"), t.rfind("}")
+    return t[start:end + 1] if start != -1 and end > start else t
+
+
 class Brain(Protocol):
     def propose(self, transcript: Transcript, context: str, project: str) -> Proposal: ...
 
@@ -58,15 +69,15 @@ class ClaudeBrain:
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": user}],
         )
-        data = json.loads(msg.content[0].text)
+        data = json.loads(_extract_json(msg.content[0].text))
         return Proposal(
             project=project,
             meeting_id=transcript.meeting_id,
             memory_notes=[MemoryNote(kind=n["kind"], text=n["text"], source=n["source"])
-                          for n in data.get("memory_notes", [])],
+                          for n in data.get("memory_notes", []) if n.get("source")],
             tasks=[Task(text=t["text"], priority=t["priority"], project=project,
                         source=t["source"], due=t.get("due"))
-                   for t in data.get("tasks", [])],
+                   for t in data.get("tasks", []) if t.get("source")],
             optional_actions=list(data.get("optional_actions", [])),
             coverage_flag=data.get("coverage_flag"),
         )
