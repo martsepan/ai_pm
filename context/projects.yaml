@@ -1,0 +1,7 @@
+projects:
+  leaf:
+    google_calendar_id: "REPLACE_WITH_LEAF_CALENDAR_ID"
+    fireflies_match:
+      title_contains: ["LEAF", "Leafio"]
+      participants: ["@leafio"]
+    aliases: ["Leafio", "LEAF"]
