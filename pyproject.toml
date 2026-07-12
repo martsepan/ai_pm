@@ -12,4 +12,3 @@ process_meeting = "assistant.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = ["ignore::urllib3.exceptions.NotOpenSSLWarning"]
