@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.superpowers/
+context/.processed.md
+
+# клієнтські runtime-дані продукту — не в git (принцип ізоляції; відтворюються прогоном M1)
+context/leaf/
+context/personal/
